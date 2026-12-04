@@ -5,11 +5,16 @@ It installs, in order: restore point -> **OpenSSH server** (key-only) -> **Tight
 Config lives in `bootstrap/bootstrap.json` (nothing is hardcoded); an `offline\` folder next to the script is used before the network.
 
 ## Use
+Tested one-liner (run in PowerShell or cmd; it asks for admin):
+```
+powershell -NoProfile -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create((irm https://raw.githubusercontent.com/GoboVR/easysetup/f8bb8c28da94249f74d7253b506b2dc2815e6e8c/bootstrap/get.ps1))) -Ref f8bb8c28da94249f74d7253b506b2dc2815e6e8c"
+```
+General form:
 Run as administrator (the launcher asks):
 ```
 powershell -NoProfile -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create((irm https://raw.githubusercontent.com/GoboVR/easysetup/<SHA>/bootstrap/get.ps1))) -Ref <SHA>"
 ```
-Replace `<SHA>` with a commit of this repo (pin it; do not run `main` blindly). Or copy the `bootstrap/` folder to a USB stick and run `bootstrap.bat`.
+Currently pinned (tested in the VM) commit: `f8bb8c28da94249f74d7253b506b2dc2815e6e8c`. Always pin to a commit; do not run `main` blindly. Or copy the `bootstrap/` folder to a USB stick and run `bootstrap.bat`.
 Flags: `-DryRun` (print only), `-Offline` (never use the network), `-Config <path>`.
 
 ## IMPORTANT before you run it
