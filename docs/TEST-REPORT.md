@@ -30,3 +30,7 @@ Setup quirk: sending keys too early or in bursts to the Setup screens can look l
 - DriverBackup: PASS in VM2 (backup of the 2 third-party drivers, devices/apps/systeminfo/OEM-key files, `-Restore` re-adds them). Only a tiny driver set in a VM; real hardware untested.
 - Custom ISO (`media/build-custom-iso.sh`): PASS in a fresh VM (VM3) with NO separate answer media. Boots (UEFI, Secure Boot), answer file is picked up from the ISO root, stops only at disk selection, then first-logon bootstrap ran from `D:\easysetup` on the ISO: all 5 steps OK, `Gobo` PasswordRequired=False.
 - Build gotchas: xorriso can't read the ISO's UDF-only files (use 7z), output must be UDF (>4 GB wim), genisoimage lacks `-eltorito-platform` so the EFI entry's platform ID is patched to 0xEF. First boot of an empty disk needs a keypress at "Press any key to boot from CD".
+
+## Generic profile (2026-12-04, fresh VM, `profiles/generic.json` baked into an ISO)
+PASS. Edition empty -> Setup showed the "Select Image" picker (took the first, Enterprise LTSC); account `User` (blank password), Eastern time; answer file and `D:\easysetup` found on the ISO. Bootstrap honoured the toggles: restore point + OpenSSH OK; TightVNC, Tailscale, Steam SKIPPED (disabled); Steam not installed. Not exercised: the hardware-check bypass (the VM has TPM + Secure Boot), a non-US locale.
+Note: spamming Space at the "press any key" prompt can hit the Setup "Support" link later and show an "Unable to open link" dialog; harmless, press Enter.
