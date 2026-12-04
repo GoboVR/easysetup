@@ -17,3 +17,11 @@ Test host: VM disk on an HDD needed `cache=unsafe` (boot 12 min -> <1 min).
 - offline mode (`-Offline`, `offline\` folder), -DryRun, behaviour without network
 - revert path, reboot-resume (not needed in bootstrap-only scope)
 - real hardware: everything (needs real-hardware test on the Acer)
+
+## Install media answer file (2026-12-04, fresh VM `easysetup-vm2`, TPM 2.0 + Secure Boot)
+PASS. Installed from the LTSC ISO + `media/` answer CD with no input except choosing the disk:
+- Skips language/keyboard/EULA/product-key pages; stops only at "Select location" (user picks the disk). Edition chosen by name `Windows 11 IoT Enterprise LTSC` (ISO has 3 editions: Enterprise LTSC, IoT Enterprise LTSC, IoT Enterprise Subscription LTSC; **index 1 is NOT IoT**, so the earlier bootstrap VM runs were on Enterprise LTSC).
+- Verified over SSH as `Gobo` (key login): Eastern Standard Time, en-US / US keyboard (0409:00000409), `Gobo` is an Administrator with PasswordRequired=False, `Set-My-Password.cmd` on the Public Desktop.
+- Bootstrap ran at first logon from the media (`first-logon.cmd`): restore point, OpenSSH, TightVNC, Tailscale, Steam all OK; sshd + tvnserver running; steam.exe present.
+Not tested: the Set-My-Password shortcut interaction (needs a human to type), SD card (FAT32, split wim), real hardware.
+Setup quirk: sending keys too early or in bursts to the Setup screens can look like a hang; wait for the page, then one keypress.
