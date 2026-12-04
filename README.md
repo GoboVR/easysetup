@@ -36,3 +36,13 @@ Copy `driverbackup/` to a USB stick and double-click `DriverBackup.bat` (or run 
 a device list, installed apps and the firmware Windows key (if any) into a `DriverBackup-<PC>-<date>` folder next to it.
 Add `-WifiProfiles` to also save Wi-Fi passwords (clear text, keep private). After the reinstall:
 `DriverBackup.ps1 -Restore <folder>`. It only reads from the system and changes nothing.
+
+## Setup media for any PC (profiles)
+The Acer setup is unchanged (`profiles/acer.json`, the default, and the tested `media/autounattend.xml`). For other devices make a profile
+(see `profiles/generic.json`: account, timezone, language, edition or "" to be asked, which installs to include, optional
+Windows 11 hardware-check bypass for old PCs) and generate the media files:
+
+    python3 media/make-media.py profiles/generic.json out/          # copy out/* to the card root (Ventoy data partition or USB)
+    media/build-custom-iso.sh win11.iso custom.iso profiles/generic.json   # or bake them into an ISO
+
+Setup always stops at the disk screen so you pick the disk, and the account password is always blank (set it after).

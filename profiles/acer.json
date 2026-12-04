@@ -1,0 +1,11 @@
+{
+  "account": "Gobo",
+  "timezone": "Eastern Standard Time",
+  "locale": "en-US",
+  "keyboard": "0409:00000409",
+  "edition": "Windows 11 IoT Enterprise LTSC",
+  "computerName": "",
+  "bypassHardwareChecks": false,
+  "install": { "openssh": true, "vnc": true, "tailscale": true, "steam": true },
+  "includeDriverBackup": true
+}

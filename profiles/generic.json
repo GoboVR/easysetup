@@ -1,0 +1,12 @@
+{
+  "_comment": "Works for most Windows 11 ISOs. edition \"\" = Setup asks which edition. Setup always stops at the disk screen so YOU choose the disk.",
+  "account": "User",
+  "timezone": "Eastern Standard Time",
+  "locale": "en-US",
+  "keyboard": "0409:00000409",
+  "edition": "",
+  "computerName": "",
+  "bypassHardwareChecks": true,
+  "install": { "openssh": true, "vnc": false, "tailscale": false, "steam": false },
+  "includeDriverBackup": true
+}
