@@ -1,5 +1,15 @@
 # EasySetup
 
+![License: MIT](https://img.shields.io/badge/license-MIT-green)
+![Platform: Windows 11](https://img.shields.io/badge/platform-Windows%2011-0078D4?logo=windows11&logoColor=white)
+![PowerShell](https://img.shields.io/badge/made%20with-PowerShell-5391FE?logo=powershell&logoColor=white)
+![Mostly coded by Claude Code](https://img.shields.io/badge/mostly%20coded%20by-Claude%20Code-D97757)
+![Last commit](https://img.shields.io/github/last-commit/GoboVR/easysetup)
+
+> [!WARNING]
+> **Mostly coded by Claude Code.** This project was written mostly by an AI coding assistant and only lightly reviewed by a human.
+> It installs software and changes system settings, so read the scripts first and try them in a VM before running them on a PC you care about.
+
 Small bootstrap for a fresh **Windows 11 IoT Enterprise LTSC 2024** install, so the rest of the setup can be done remotely.
 It installs, in order: restore point -> **OpenSSH server** (key-only) -> **TightVNC** -> **Tailscale** -> **Steam**.
 Config lives in `bootstrap/bootstrap.json` (nothing is hardcoded); an `offline\` folder next to the script is used before the network.
