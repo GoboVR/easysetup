@@ -45,4 +45,6 @@ Windows 11 hardware-check bypass for old PCs) and generate the media files:
     python3 media/make-media.py profiles/generic.json out/          # copy out/* to the card root (Ventoy data partition or USB)
     media/build-custom-iso.sh win11.iso custom.iso profiles/generic.json   # or bake them into an ISO
 
+Need a profile for a new device? Paste `profiles/NEW-PROFILE-PROMPT.md` into Claude Code.
+
 Setup always stops at the disk screen so you pick the disk, and the account password is always blank (set it after).
