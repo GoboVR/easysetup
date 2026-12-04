@@ -1,24 +1,109 @@
 {
   "_comment": "Phase 2 apps. winget ids were checked with `winget show` on LTSC in the test VM (2026-12-04). 'manual' entries are not installed automatically and go to the TODO list.",
   "apps": [
-    { "name": "Waterfox",            "winget": "Waterfox.Waterfox", "note": "replacement browser; must be installed before Edge removal" },
-    { "name": "Everything",          "winget": "voidtools.Everything" },
-    { "name": "Flow Launcher",       "winget": "Flow-Launcher.Flow-Launcher", "note": "Alt+Space search bar, uses Everything" },
-    { "name": "Nilesoft Shell",      "winget": "Nilesoft.Shell", "note": "context menu" },
-    { "name": "Parabolic",           "winget": "Nickvision.Parabolic", "note": "yt-dlp GUI" },
-    { "name": "BSManager",           "winget": "Zagrios.BSManager" },
-    { "name": "osu!(lazer)",         "winget": "ppy.osu" },
-    { "name": "IrfanView",           "winget": "IrfanSkiljan.IrfanView" },
-    { "name": "IrfanView PlugIns",   "winget": "IrfanSkiljan.IrfanView.PlugIns" },
-    { "name": "Rust (rustup)",       "winget": "Rustlang.Rustup" },
-    { "name": "Inno Setup",          "winget": "JRSoftware.InnoSetup" },
-    { "name": "fastfetch",           "winget": "Fastfetch-cli.Fastfetch" },
-    { "name": "Unity Hub",           "winget": "Unity.UnityHub", "note": "Unity Editor is then installed through the Hub CLI (separate step)" },
-    { "name": "Prism Launcher",      "winget": "PrismLauncher.PrismLauncher", "note": "Minecraft" },
-    { "name": "VMware Workstation Pro", "manual": "Not in winget (VMware.WorkstationPro returns 'No package found'). Download from Broadcom (needs a free login), then install by hand." },
-    { "name": "VB-Audio Cable",      "manual": "Download VBCABLE_Driver_Pack from vb-audio.com, run the setup as admin (driver install)." },
-    { "name": "Windows 7 Games",     "offline": "Windows7Games_for_Windows_11_10_8.zip", "silentArgs": "/SP- /SILENT", "note": "installer staged in offline\\ folder" },
-    { "name": "Uranium / RecFlare / Vanilla Launcher", "manual": "From their Discord." },
-    { "name": "SynthV",              "manual": "Your own pro license." }
+    {
+      "name": "Waterfox",
+      "winget": "Waterfox.Waterfox",
+      "note": "replacement browser; must be installed before Edge removal"
+    },
+    {
+      "name": "Everything",
+      "winget": "voidtools.Everything"
+    },
+    {
+      "name": "Flow Launcher",
+      "winget": "Flow-Launcher.Flow-Launcher",
+      "note": "Alt+Space search bar, uses Everything"
+    },
+    {
+      "name": "Nilesoft Shell",
+      "winget": "Nilesoft.Shell",
+      "note": "context menu"
+    },
+    {
+      "name": "Parabolic",
+      "winget": "Nickvision.Parabolic",
+      "note": "yt-dlp GUI"
+    },
+    {
+      "name": "BSManager",
+      "winget": "Zagrios.BSManager"
+    },
+    {
+      "name": "osu!(lazer)",
+      "winget": "ppy.osu"
+    },
+    {
+      "name": "IrfanView",
+      "winget": "IrfanSkiljan.IrfanView"
+    },
+    {
+      "name": "IrfanView PlugIns",
+      "winget": "IrfanSkiljan.IrfanView.PlugIns"
+    },
+    {
+      "name": "Rust (rustup)",
+      "winget": "Rustlang.Rustup"
+    },
+    {
+      "name": "Inno Setup",
+      "winget": "JRSoftware.InnoSetup"
+    },
+    {
+      "name": "fastfetch",
+      "winget": "Fastfetch-cli.Fastfetch"
+    },
+    {
+      "name": "Unity Hub",
+      "winget": "Unity.UnityHub",
+      "note": "Unity Editor is then installed through the Hub CLI (separate step)"
+    },
+    {
+      "name": "Prism Launcher",
+      "winget": "PrismLauncher.PrismLauncher",
+      "note": "Minecraft"
+    },
+    {
+      "name": "Heroic Games Launcher",
+      "winget": "HeroicGamesLauncher.HeroicGamesLauncher",
+      "note": "Epic Games login is manual (in Heroic); then the games in config/epic-games.json are installed (see that file). winget id to verify with `winget show`."
+    },
+    {
+      "name": "VMware Workstation Pro",
+      "installer": {
+        "offlineFile": "VMware-workstation*.exe",
+        "silentArgs": "/s /v\"/qn EULAS_AGREED=1 AUTOSOFTWAREUPDATE=0\"",
+        "verified": false
+      },
+      "note": "Not in winget. Put the exe you downloaded from Broadcom in the offline\\ folder; it then installs in the same run. Silent args are the usual VMware ones, UNVERIFIED (check with the exe's own help / first test). If the exe is missing it goes to the TODO list."
+    },
+    {
+      "name": "VB-Audio Cable",
+      "installer": {
+        "url": "https://download.vb-audio.com/Download_CABLE/VBCABLE_Driver_Pack45.zip",
+        "zipEntry": "VBCABLE_Setup_x64.exe",
+        "silentArgs": "-i -h",
+        "verified": false
+      },
+      "note": "Driver install; URL/version and the -i -h silent switch are UNVERIFIED. Reboot afterwards."
+    },
+    {
+      "name": "Windows 7 Games",
+      "installer": {
+        "offlineFile": "Windows7Games_for_Windows_11_10_8.zip",
+        "zipEntry": "*-setup.exe",
+        "silentArgs": "/SP- /SILENT",
+        "verified": false
+      },
+      "note": "From the zip staged in offline\\ (vendor documents /SP- /SILENT)."
+    },
+    {
+      "name": "Uranium / RecFlare / Vanilla Launcher",
+      "manual": "From their Discord."
+    },
+    {
+      "name": "SynthV",
+      "manual": "Your own pro license."
+    }
   ]
 }

@@ -1,0 +1,17 @@
+{
+  "_comment": "Epic games to install through Heroic once YOU have signed in to Epic in Heroic. appName values are Epic/legendary catalog names from memory: UNVERIFIED, confirm each with `legendary list` after login (Heroic's bundled legendary.exe, LEGENDARY_CONFIG_PATH=%APPDATA%\\heroic\\legendaryConfig\\legendary) before installing.",
+  "games": [
+    {
+      "title": "Fall Guys",
+      "appName": "0a2d9f6403244d12969e11da6713137b"
+    },
+    {
+      "title": "Fortnite",
+      "appName": "Fortnite"
+    },
+    {
+      "title": "Rocket League",
+      "appName": "Sugar"
+    }
+  ]
+}
