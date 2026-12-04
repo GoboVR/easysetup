@@ -1,0 +1,42 @@
+{
+  "_comment": "EasySetup tweak picks (see docs/TWEAKS.md). Phase 2 script reads this; remove an id to skip it. remove-edge always runs last.",
+  "apply": [
+    "restore-point",
+    "telemetry",
+    "activity-history",
+    "location",
+    "consumer-features",
+    "delivery-optimization",
+    "wpbt",
+    "device-companion-apps",
+    "explorer-auto-discovery",
+    "end-task-right-click",
+    "windows-ai",
+    "bing-start-search",
+    "show-file-extensions",
+    "long-paths",
+    "sticky-keys-off",
+    "ultimate-performance",
+    "teredo",
+    "temp-files",
+    "disk-cleanup",
+    "remove-onedrive",
+    "hibernation-off",
+    "dark-theme",
+    "show-hidden-files",
+    "remove-edge"
+  ],
+  "skipped_by_choice": [
+    "mouse-acceleration-off",
+    "classic-right-click-menu (Nilesoft Shell instead)",
+    "services-manual",
+    "ipv6-disable",
+    "search-indexing-disable",
+    "storage-sense-disable",
+    "reserved-storage-disable",
+    "background-apps-disable",
+    "bitlocker-disable",
+    "utc-time",
+    "o&o-shutup"
+  ]
+}

@@ -39,7 +39,7 @@ Each app: id, name, category, winget, choco, url+silentArgs+sha256, postInstall,
 
 ## App deltas from the ROG survey (user decisions)
 Add: BSManager, VB-Audio Cable, osu!(lazer), Uranium, RecFlare, Vanilla Launcher (Rec Room remake), IrfanView (photo app,
-needed on IoT), VirtualBox, Rust (rustup), Inno Setup, fastfetch, Unity Editor via Unity Hub CLI, Win7 Games.
+needed on IoT), VMware Workstation Pro (free for personal use; `winget install -e --id VMware.WorkstationPro`, confirmed by user; replaces VirtualBox, which is dropped), Flow Launcher + Everything (instead of EverythingToolbar), Nilesoft Shell, Parabolic, Rust (rustup), Inno Setup, fastfetch, Unity Editor via Unity Hub CLI, Win7 Games.
 Skip: Mega Mix+ Mod Manager (user's own), Rec Room Legacy, Synthesizer V (user installs), MetaXRSimulator (via Unity).
 Minecraft = Prism Launcher. - BSManager: winget `Zagrios.BSManager` (verified on ROG 2026-12-03, v1.6.0, GPL-3.0, github.com/Zagrios/bs-manager; site bsmanager.io).
 - Uranium, RecFlare, Vanilla Launcher: only distributed via their Discords => **manual**, listed in the final TODO checklist (user downloads them; optional `offline/` drop-in with `enabled:false` entries).
