@@ -23,7 +23,7 @@ Original brief: one giant self-contained EasySetup.exe. **Now: bootstrap only.**
 | Edge removal | Scripts such as he3als/EdgeRemover keep WebView2 by default; cumulative updates re-install Edge unless blocked by policy (`EdgeUpdate` `InstallDefault=0`, `DoNotUpdateToEdgeWithChromium`). Final method chosen after VM test. | medium |
 | winget on LTSC | Microsoft docs: sideload VCLibs + UI.Xaml + App Installer msixbundle with `Add-AppxPackage` (doc tested on Win10 LTSC 2021; verify on 2024 in VM). | medium |
 | Store on LTSC | `wsreset -i` reported by community (Win10 LTSC); no official 2024 confirmation. Non-fatal step; test in VM. | low |
-| yt-dlp GUI | Open Video Downloader is **dropped** (user: barely works). Candidates: Parabolic (Nickvision), Stacher, Venipa/ytdlp-gui, imsyy/yt-dlp-gui. Maintenance not yet verified: check release dates before choosing. Single config key `ytdlpGui`. | open |
+| yt-dlp GUI | **Parabolic** (Nickvision), winget `Nickvision.Parabolic` (listings show 2026.5.0, so it is actively released; Stacher has a paid tier, `yt-dlp-gui` was last released 2023). Pulls yt-dlp itself; Phase 2 `apps.json` key `ytdlpGui`. Verify with `winget show Nickvision.Parabolic` on the Acer. Open Video Downloader is dropped. | decided |
 | Win7 Games | zip from win7games.com (403 to scripted download; user supplied a copy). v4.3 installer, SHA-256 matches vendor file `ae3ff402...4958ee`. Silent: `/SP- /SILENT`. Third-party => `verified:false`. | high |
 
 ## Config files (Phase 2)
