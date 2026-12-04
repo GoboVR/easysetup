@@ -30,3 +30,9 @@ Tested only in a QEMU VM (see `docs/TEST-REPORT.md`); nothing has run on real ha
 `vm/` holds the test-VM scripts; `vm/answer/autounattend.xml` creates a throwaway `tester` account for the VM only.
 
 MIT licensed.
+
+## DriverBackup (run on the stock PC before wiping)
+Copy `driverbackup/` to a USB stick and double-click `DriverBackup.bat` (or run `DriverBackup.ps1`). It saves every driver,
+a device list, installed apps and the firmware Windows key (if any) into a `DriverBackup-<PC>-<date>` folder next to it.
+Add `-WifiProfiles` to also save Wi-Fi passwords (clear text, keep private). After the reinstall:
+`DriverBackup.ps1 -Restore <folder>`. It only reads from the system and changes nothing.
