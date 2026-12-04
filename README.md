@@ -3,7 +3,7 @@
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 ![Platform: Windows 11](https://img.shields.io/badge/platform-Windows%2011-0078D4?logo=windows11&logoColor=white)
 ![PowerShell](https://img.shields.io/badge/made%20with-PowerShell-5391FE?logo=powershell&logoColor=white)
-![AI-assisted](https://img.shields.io/badge/AI--assisted-Claude%20Code-D97757)
+![AI-assisted](https://img.shields.io/badge/AI--assisted-Claude%20Code-D97757?logo=claude&logoColor=white)
 ![Last commit](https://img.shields.io/github/last-commit/GoboVR/easysetup)
 
 > [!WARNING]
