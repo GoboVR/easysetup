@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Type text / key combos into the QEMU VM via the HMP monitor socket. Usage: typer.py text 'cmd' | key 'ctrl-shift-ret' | ..."""
 import socket, sys, time, os
-SOCK = os.path.expanduser('~/easysetup-vm/mon.sock')
+SOCK = os.path.join(os.environ.get('VMDIR', os.path.expanduser('~/easysetup-vm')), 'mon.sock')
 SPECIAL = {' ':'spc','\\':'backslash','.':'dot','-':'minus','/':'slash',',':'comma',':':'shift-semicolon',';':'semicolon','_':'shift-minus','=':'equal','"':'shift-apostrophe',"'":'apostrophe','(':'shift-9',')':'shift-0','|':'shift-backslash','>':'shift-dot','<':'shift-comma','&':'shift-7','*':'shift-8','$':'shift-4','%':'shift-5','~':'shift-grave_accent','`':'grave_accent','[':'bracket_left',']':'bracket_right','!':'shift-1','@':'shift-2','#':'shift-3','+':'shift-equal'}
 def mon(cmds):
     s = socket.socket(socket.AF_UNIX); s.connect(SOCK); s.settimeout(1)

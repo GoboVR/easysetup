@@ -2,7 +2,7 @@
 """Wait until the Windows taskbar is drawn (light pixel strip at the bottom centre). Run on the test host."""
 import subprocess, time, os, sys
 from PIL import Image
-D = os.path.expanduser('~/easysetup-vm')
+D = os.environ.get('VMDIR', os.path.expanduser('~/easysetup-vm'))
 deadline = time.time() + int(sys.argv[1] if len(sys.argv) > 1 else 600)
 while time.time() < deadline:
     subprocess.run(f'echo "screendump {D}/w.ppm" | nc -U -q1 {D}/mon.sock >/dev/null', shell=True)
