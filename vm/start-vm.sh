@@ -1,6 +1,6 @@
 #!/bin/bash
 # EasySetup test VM: QEMU/KVM + swtpm (TPM 2.0) + OVMF Secure Boot. VNC on 127.0.0.1:5901, monitor socket vm/mon.sock
-D=~/easysetup-vm; cd $D
+D=${VMDIR:-$HOME/easysetup-vm}; cd $D
 [ -f disk.qcow2 ] || qemu-img create -f qcow2 disk.qcow2 60G
 [ -f OVMF_VARS.fd ] || cp /usr/share/OVMF/OVMF_VARS_4M.ms.fd OVMF_VARS.fd
 mkdir -p tpm; swtpm socket --tpmstate dir=tpm --ctrl type=unixio,path=tpm/sock --tpm2 --daemon
