@@ -1,0 +1,27 @@
+# EasySetup
+
+Small bootstrap for a fresh **Windows 11 IoT Enterprise LTSC 2024** install, so the rest of the setup can be done remotely.
+It installs, in order: restore point -> **OpenSSH server** (key-only) -> **TightVNC** -> **Tailscale** -> **Steam**.
+Config lives in `bootstrap/bootstrap.json` (nothing is hardcoded); an `offline\` folder next to the script is used before the network.
+
+## Use
+Run as administrator (the launcher asks):
+```
+powershell -NoProfile -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create((irm https://raw.githubusercontent.com/GoboVR/easysetup/<SHA>/bootstrap/get.ps1))) -Ref <SHA>"
+```
+Replace `<SHA>` with a commit of this repo (pin it; do not run `main` blindly). Or copy the `bootstrap/` folder to a USB stick and run `bootstrap.bat`.
+Flags: `-DryRun` (print only), `-Offline` (never use the network), `-Config <path>`.
+
+## IMPORTANT before you run it
+- `bootstrap/authorized_keys` contains **the author's** SSH public key. Whoever holds that key can log in to the machine as administrator.
+  **Replace it with your own public key** before use if you are not the author.
+- Downloads are verified: SHA-256 pins (OpenSSH zip) and Authenticode signer checks (TightVNC, Tailscale, Steam).
+  TightVNC/Tailscale hashes were recorded at first download (the vendors publish none); Steam is a rolling installer (signature only).
+- Manual steps it cannot do: sign in to Tailscale and Steam. A random 8-character VNC password is written to the summary on the desktop.
+- Edge is not touched, so you have a browser for those logins.
+
+## Status
+Tested only in a QEMU VM (see `docs/TEST-REPORT.md`); nothing has run on real hardware yet. See `docs/PLAN.md` for the roadmap.
+`vm/` holds the test-VM scripts; `vm/answer/autounattend.xml` creates a throwaway `tester` account for the VM only.
+
+MIT licensed.

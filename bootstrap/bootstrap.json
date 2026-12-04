@@ -1,0 +1,51 @@
+{
+  "_comment": "EasySetup bootstrap config. Edit freely; nothing is hardcoded in bootstrap.ps1. Files in .\\offline\\ with the same fileName are used first.",
+  "restorePoint": true,
+  "openssh": {
+    "enabled": true,
+    "preferWindowsCapability": false,
+    "capabilityTimeoutSec": 180,
+    "allowedRemote": "LocalSubnet,100.64.0.0/10",
+    "fallback": {
+      "fileName": "OpenSSH-Win64.zip",
+      "url": "https://github.com/PowerShell/Win32-OpenSSH/releases/download/10.4.0.0p1-Preview/OpenSSH-Win64.zip",
+      "sha256": "b67ff8becd203502190ec42ac7787c24c2cd3325ed7700485fe7a1c83d2a7957",
+      "verified": true
+    },
+    "authorizedKeysFile": "authorized_keys"
+  },
+  "vnc": {
+    "enabled": true,
+    "allowedRemote": "LocalSubnet,100.64.0.0/10",
+    "passwordFromConf": "",
+    "installer": {
+      "fileName": "tightvnc-2.8.91-gpl-setup-64bit.msi",
+      "url": "https://www.tightvnc.com/download/2.8.91/tightvnc-2.8.91-gpl-setup-64bit.msi",
+      "sha256": "1e62d0c6a61ea0cbe8427c1ed4a926e84c53b0da85bf97056bd2261a88ac8bf8",
+      "signer": "GlavSoft",
+      "verified": "hash recorded on first download 2026-12-03 (no vendor-published hash found)"
+    }
+  },
+  "tailscale": {
+    "enabled": true,
+    "authKey": "",
+    "installer": {
+      "fileName": "tailscale-setup-1.106.3-amd64.msi",
+      "url": "https://pkgs.tailscale.com/stable/tailscale-setup-1.106.3-amd64.msi",
+      "sha256": "e395695f0dda1d6cbf50331f497c64de67afa2033d5f23bcb80c17e5d84e8f2f",
+      "signer": "Tailscale",
+      "verified": "hash recorded on first download 2026-12-03 (no vendor-published hash found)"
+    }
+  },
+  "steam": {
+    "enabled": true,
+    "installDir": "",
+    "installer": {
+      "fileName": "SteamSetup.exe",
+      "url": "https://cdn.cloudflare.steamstatic.com/client/installer/SteamSetup.exe",
+      "sha256": "",
+      "signer": "Valve",
+      "verified": "rolling 'latest' installer, cannot be hash-pinned; Authenticode signer Valve is checked. Hash seen 2026-12-03: 7d3654531c32d941b8cae81c4137fc542172bfa9635f169cb392f245a0a12bcb"
+    }
+  }
+}

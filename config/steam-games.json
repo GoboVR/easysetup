@@ -1,0 +1,22 @@
+{
+  "_comment": "Installed after the user signs into Steam, via steam://install/<appid>. enabled=false skips an entry. Sources: ROG and Dell Steam libraries read 2026-12-03.",
+  "games": [
+    {"appid": 250820,  "name": "SteamVR",                              "from": "ROG",  "enabled": true},
+    {"appid": 1494460, "name": "Desktop+",                             "from": "ROG",  "enabled": true},
+    {"appid": 620980,  "name": "Beat Saber",                           "from": "ROG",  "enabled": true},
+    {"appid": 264710,  "name": "Subnautica",                           "from": "ROG",  "enabled": true},
+    {"appid": 209000,  "name": "Batman: Arkham Origins",               "from": "ROG",  "enabled": true},
+    {"appid": 726830,  "name": "Vacation Simulator",                   "from": "ROG",  "enabled": true},
+    {"appid": 450390,  "name": "The Lab",                              "from": "ROG",  "enabled": true},
+    {"appid": 1019550, "name": "Thief Simulator VR",                   "from": "ROG",  "enabled": true},
+    {"appid": 1736090, "name": "Demolish & Build VR",                  "from": "ROG",  "enabled": true},
+    {"appid": 5335510, "name": "Moon Sweepers",                        "from": "ROG",  "enabled": true},
+    {"appid": 1064610, "name": "Neon Beats",                           "from": "Dell", "enabled": true},
+    {"appid": 1761390, "name": "Hatsune Miku: Project DIVA Mega Mix+", "from": "Dell", "enabled": true},
+    {"appid": 319510,  "name": "Five Nights at Freddy's",              "from": "Dell", "enabled": true},
+    {"appid": 322170,  "name": "Geometry Dash",                        "from": "Dell", "enabled": true},
+    {"appid": 3419430, "name": "Bongo Cat",                            "from": "Dell", "enabled": true},
+    {"appid": 4368350, "name": "Silly Linguine Cat Simulator Deluxe Online", "from": "Dell", "enabled": true}
+  ],
+  "skipped": ["Steamworks Common Redistributables (228980, auto)", "Proton Experimental / Steam Linux Runtime (Linux only)"]
+}
