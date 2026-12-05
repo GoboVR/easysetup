@@ -1,7 +1,16 @@
 {
-  "_comment": "Unity Editors to install through Unity Hub's headless CLI (Phase 2). Version + changeset copied from the Nookcast project (openbigscreen/unity/ProjectSettings/ProjectVersion.txt). Modules are for Meta Quest (Android) and Windows builds; MetaXRSimulator is a package you reinstall yourself. Editors are 5+ GB: expect a long download.",
+  "_comment": "Unity Editors for Install-Unity.ps1 (Unity CLI). Version + changeset from the Nookcast project (openbigscreen/unity/ProjectSettings/ProjectVersion.txt). Module ids checked with `unity install --dry-run` 2026-12-04 (android-sdk-ndk-tools pulls NDK/CMake/SDK pieces in; the JDK id includes its version, so it may need updating). Dry run total ~4.2 GB editor + ~2.5 GB Android. MetaXRSimulator is a package you reinstall yourself.",
   "installPath": "",
   "editors": [
-    { "version": "6000.3.25f1", "changeset": "e1dba0a9aba4", "modules": ["android", "android-sdk-ndk-tools", "android-open-jdk", "windows-il2cpp"] }
+    {
+      "version": "6000.3.25f1",
+      "changeset": "e1dba0a9aba4",
+      "modules": [
+        "android",
+        "android-sdk-ndk-tools",
+        "android-open-jdk-17.0.18+8",
+        "windows-il2cpp"
+      ]
+    }
   ]
 }
