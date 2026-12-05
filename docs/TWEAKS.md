@@ -51,3 +51,6 @@ Status: this is the decision list. `config/tweaks.json` is the machine-readable 
 | Edge - Debloat | Pointless once Edge is removed. |
 | O&O ShutUp10++ | Closed-source 82 MB download on every run; we replicate the useful bits ourselves. |
 | Brave, Razer, Logitech, Adobe blocks, RDP warnings, DNS | You don't use / not wanted (Adobe block edits the hosts file). |
+
+## Optional: Microsoft Store
+LTSC has no Store. `scripts/Install-Store.ps1` adds it with `wsreset -i` (unsupported by Microsoft; may break on updates). Off by default: profile key `"microsoftStore": true` turns it on in Phase 2. Nothing in `config/apps.json` needs it.

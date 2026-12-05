@@ -6,6 +6,12 @@
   "edition": "Windows 11 IoT Enterprise LTSC",
   "computerName": "",
   "bypassHardwareChecks": false,
-  "install": { "openssh": true, "vnc": true, "tailscale": true, "steam": true },
-  "includeDriverBackup": true
+  "install": {
+    "openssh": true,
+    "vnc": true,
+    "tailscale": true,
+    "steam": true
+  },
+  "includeDriverBackup": true,
+  "microsoftStore": false
 }

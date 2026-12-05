@@ -44,3 +44,6 @@ Note: spamming Space at the "press any key" prompt can hit the Setup "Support" l
 
 ## winget on a CLEAN LTSC (2026-12-04, VM1 snapshot + bootstrap, over SSH as a normal admin user)
 PASS: `Add-AppxProvisionedPackage` with Microsoft's App Installer bundle + dependencies + license -> PROVISION-OK, `winget.exe` 1.29.380 present, `winget show` works by full path. This answers the earlier open question: the earlier "Install failed" was most likely Windows servicing (TiWorker) being busy right after the cleanup/DISM runs (likely, not proven); a retry loop is in `scripts/Install-Winget.ps1`. `Add-AppxPackage` over SSH gives 0x80070005 (do not use). `Install-Apps.ps1` now calls it automatically when winget is missing. The script itself (with signature check and retries) has not been run end to end yet.
+
+## Optional Microsoft Store (2026-12-04, clean LTSC VM, over SSH)
+PASS: `scripts/Install-Store.ps1` (`wsreset -i`) installed `Microsoft.WindowsStore 22610.1401.18.0` in about 2.5 minutes. Not checked: that the Store opens/appears in Start, sign-in, installing an app through it, `winget` `msstore` source after it, or surviving a Windows update.

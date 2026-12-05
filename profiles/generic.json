@@ -7,6 +7,12 @@
   "edition": "",
   "computerName": "",
   "bypassHardwareChecks": true,
-  "install": { "openssh": true, "vnc": false, "tailscale": false, "steam": false },
-  "includeDriverBackup": true
+  "install": {
+    "openssh": true,
+    "vnc": false,
+    "tailscale": false,
+    "steam": false
+  },
+  "includeDriverBackup": true,
+  "microsoftStore": false
 }
