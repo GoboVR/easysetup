@@ -1,0 +1,7 @@
+{
+  "_comment": "Unity Editors to install through Unity Hub's headless CLI (Phase 2). Version + changeset copied from the Nookcast project (openbigscreen/unity/ProjectSettings/ProjectVersion.txt). Modules are for Meta Quest (Android) and Windows builds; MetaXRSimulator is a package you reinstall yourself. Editors are 5+ GB: expect a long download.",
+  "installPath": "",
+  "editors": [
+    { "version": "6000.3.25f1", "changeset": "e1dba0a9aba4", "modules": ["android", "android-sdk-ndk-tools", "android-open-jdk", "windows-il2cpp"] }
+  ]
+}
