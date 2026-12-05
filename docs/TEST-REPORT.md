@@ -50,3 +50,7 @@ PASS: `scripts/Install-Store.ps1` (`wsreset -i`) installed `Microsoft.WindowsSto
 
 ## VMware Workstation Pro silent install (2026-12-04, VM3, nested-less, installer VMware-Workstation-Full-26H1-25388281.exe = 26.0.0)
 PASS: `/s /v"/qn EULAS_AGREED=1 AUTOSOFTWAREUPDATE=0"` exit code 0, MSI "installation success or error status: 0", uninstall entry "VMware Workstation 26.0.0", `VMware NAT Service` running, files under `C:\Program Files\VMware\VMware Workstation`. The exe is validly Authenticode-signed by Broadcom Inc. `/?` prints nothing (no help). Not tested: running VMs (the test VM has no nested virtualization), a reboot, whether it asks for a license in the GUI.
+
+## VB-Cable silent install + restart prompt (2026-12-04, VM3)
+- VB-Audio Cable (`VBCABLE_Driver_Pack45.zip`, `VBCABLE_Setup_x64.exe -i -h`): PASS. Exit 0 in ~20 s, 4 VB-Audio devices OK. Download not hash-pinned (no vendor hash).
+- `bootstrap/Ask-Reboot.ps1` (Yes/No window, no answer = yes after 30 min; used at the end of bootstrap and Install-Apps): run over SSH it opens the window on the console user's desktop via a one-off scheduled task (PASS; the first version with `schtasks /create` failed, fixed by using `Register-ScheduledTask`). Esc = No: no restart (PASS). No answer for the timeout (tested with 1 min): VM restarted by itself (PASS). NOT tested: Yes button click, the nobody-logged-in path (plain `shutdown /r /t`), and the real first-logon run of the bootstrap ending in the prompt. The window can take a few seconds to appear.

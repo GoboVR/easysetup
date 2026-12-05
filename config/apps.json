@@ -83,9 +83,9 @@
         "url": "https://download.vb-audio.com/Download_CABLE/VBCABLE_Driver_Pack45.zip",
         "zipEntry": "VBCABLE_Setup_x64.exe",
         "silentArgs": "-i -h",
-        "verified": false
+        "verified": true
       },
-      "note": "Driver install; URL/version and the -i -h silent switch are UNVERIFIED. Reboot afterwards."
+      "note": "Driver install, VERIFIED 2026-12-04 in a VM: exit 0 in ~20 s, 4 VB-Audio devices OK (CABLE Input/Output, Speakers, Virtual Cable). Download is not hash-pinned (vendor publishes none; the pack's .inf is Microsoft-WHQL signed). Reboot afterwards."
     },
     {
       "name": "Windows 7 Games",

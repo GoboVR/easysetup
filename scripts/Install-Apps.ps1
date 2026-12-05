@@ -1,9 +1,10 @@
 <#
  EasySetup Phase 2: install apps from config\apps.json with winget (silent). 'manual' entries are only listed. Safe to re-run (already-installed apps are skipped).
- Usage: Install-Apps.ps1 [-Config <apps.json>] [-Only <name,name>] [-DryRun]      (needs admin)
+ Usage: Install-Apps.ps1 [-Config <apps.json>] [-Only <name,name>] [-DryRun] [-NoReboot] [-RebootTimeoutMin 30]
+ At the end a small Yes/No window asks to restart (drivers like VB-Cable and VMware need it); no answer for -RebootTimeoutMin = yes. No question on -DryRun, -NoReboot, or if any install FAILED.      (needs admin)
  winget is not part of LTSC; if it is missing this runs Install-Winget.ps1 first.
 #>
-param([string]$Config = (Join-Path $PSScriptRoot '..\config\apps.json'), [string]$Offline = (Join-Path $PSScriptRoot '..\offline'), [string[]]$Only, [switch]$DryRun)
+param([string]$Config = (Join-Path $PSScriptRoot '..\config\apps.json'), [string]$Offline = (Join-Path $PSScriptRoot '..\offline'), [string[]]$Only, [switch]$DryRun, [switch]$NoReboot, [int]$RebootTimeoutMin = 30)
 $ErrorActionPreference = 'Continue'
 function Log($m) { Write-Host ("[{0}] {1}" -f (Get-Date -Format HH:mm:ss), $m) }
 $w = (Get-Command winget -ErrorAction SilentlyContinue).Source
@@ -40,3 +41,7 @@ foreach ($a in $apps) {
 }
 $res | Format-Table -AutoSize | Out-String | Write-Host
 if ($todo) { Log 'TODO (manual):'; $todo | ForEach-Object { Log "  [ ] $_" } }
+$anyFail = $res | Where-Object { $_.Result -like 'FAILED*' }
+if (-not $DryRun -and -not $NoReboot -and -not $anyFail -and $res) {
+    & (Join-Path $PSScriptRoot '..\bootstrap\Ask-Reboot.ps1') -TimeoutMin $RebootTimeoutMin -Title 'EasySetup apps are installed.'
+}

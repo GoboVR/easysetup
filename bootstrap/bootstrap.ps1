@@ -1,9 +1,10 @@
 <#
  EasySetup bootstrap: restore point -> OpenSSH server (key-only access) -> TightVNC -> Tailscale -> Steam. Never touches Edge (needed as the browser for the Tailscale login).
  Idempotent and re-runnable. Config: bootstrap.json next to this script. Offline files: .\offline\
- Params: -DryRun (print only), -Offline (never use the network), -Config <path>
+ Params: -DryRun (print only), -Offline (never use the network), -NoReboot (skip the final restart), -Config <path>
+ At the end a small Yes/No window asks to restart (bootstrap.json reboot.enabled / promptTimeoutMin, default 30 min; no answer = yes). No question if a step FAILED.
 #>
-param([switch]$DryRun, [switch]$Offline, [string]$Config)
+param([switch]$DryRun, [switch]$Offline, [switch]$NoReboot, [string]$Config)
 $ErrorActionPreference = 'Continue'
 $ProgressPreference = 'SilentlyContinue'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12 -bor [Net.SecurityProtocolType]::Tls13
@@ -190,4 +191,11 @@ if (-not $DryRun) {
 }
 Stop-Transcript | Out-Null
 if (-not $DryRun) { try { Copy-Item $logFile $root -Force -ErrorAction Stop } catch { } }   # fails quietly when running from a read-only CD
-if ($results.Status -contains 'FAILED') { exit 1 } else { exit 0 }
+$failed = $results.Status -contains 'FAILED'
+$rb = $cfg.reboot
+if (-not $DryRun -and -not $NoReboot -and -not $failed -and $rb -and $rb.enabled) {
+    $min = if ($rb.promptTimeoutMin) { [int]$rb.promptTimeoutMin } else { 30 }
+    Write-Host "Asking whether to restart (auto-yes after $min min)"
+    & (Join-Path $root 'Ask-Reboot.ps1') -TimeoutMin $min -Title 'EasySetup bootstrap is finished.'
+}
+if ($failed) { exit 1 } else { exit 0 }

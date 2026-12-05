@@ -47,5 +47,9 @@
       "signer": "Valve",
       "verified": "rolling 'latest' installer, cannot be hash-pinned; Authenticode signer Valve is checked. Hash seen 2026-12-03: 7d3654531c32d941b8cae81c4137fc542172bfa9635f169cb392f245a0a12bcb"
     }
+  },
+  "reboot": {
+    "enabled": true,
+    "promptTimeoutMin": 30
   }
 }
