@@ -47,3 +47,6 @@ PASS: `Add-AppxProvisionedPackage` with Microsoft's App Installer bundle + depen
 
 ## Optional Microsoft Store (2026-12-04, clean LTSC VM, over SSH)
 PASS: `scripts/Install-Store.ps1` (`wsreset -i`) installed `Microsoft.WindowsStore 22610.1401.18.0` in about 2.5 minutes. Not checked: that the Store opens/appears in Start, sign-in, installing an app through it, `winget` `msstore` source after it, or surviving a Windows update.
+
+## VMware Workstation Pro silent install (2026-12-04, VM3, nested-less, installer VMware-Workstation-Full-26H1-25388281.exe = 26.0.0)
+PASS: `/s /v"/qn EULAS_AGREED=1 AUTOSOFTWAREUPDATE=0"` exit code 0, MSI "installation success or error status: 0", uninstall entry "VMware Workstation 26.0.0", `VMware NAT Service` running, files under `C:\Program Files\VMware\VMware Workstation`. The exe is validly Authenticode-signed by Broadcom Inc. `/?` prints nothing (no help). Not tested: running VMs (the test VM has no nested virtualization), a reboot, whether it asks for a license in the GUI.

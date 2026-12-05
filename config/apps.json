@@ -73,9 +73,9 @@
       "installer": {
         "offlineFile": "VMware-workstation*.exe",
         "silentArgs": "/s /v\"/qn EULAS_AGREED=1 AUTOSOFTWAREUPDATE=0\"",
-        "verified": false
+        "verified": true
       },
-      "note": "Not in winget. Put the exe you downloaded from Broadcom in the offline\\ folder; it then installs in the same run. Silent args are the usual VMware ones, UNVERIFIED (check with the exe's own help / first test). If the exe is missing it goes to the TODO list."
+      "note": "Not in winget. Put the exe from Broadcom in offline\\ and it installs silently in the same run (/s /v\"/qn EULAS_AGREED=1 AUTOSOFTWAREUPDATE=0\", VERIFIED 2026-12-04 with 26.0.0: exit 0, ~25 s MSI, installs to C:\\Program Files\\VMware\\VMware Workstation, exe is Broadcom-signed). If the exe is missing it goes to the TODO list."
     },
     {
       "name": "VB-Audio Cable",
