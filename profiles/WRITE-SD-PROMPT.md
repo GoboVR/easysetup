@@ -20,5 +20,5 @@ Build the EasySetup custom Windows 11 ISO and copy it onto my Ventoy SD card. Re
 5. Show me the SD card details (rule above) and wait for my approval.
 6. Copy the ISO to the Ventoy data partition, run `sync`, then compare sha256 of the copy with the built file.
 7. Unmount safely (`udisksctl unmount` and `power-off`), then tell me it is safe to remove.
-8. Remind me: on the Acer, pick the ISO in the Ventoy menu. The setup asks me to choose the disk (no disk is wiped automatically) and I set my own Windows password. Ventoy's boot may need "Secure Boot" handled (enrol the key or turn Secure Boot off) if the menu will not load.
+8. Remind me: on the Acer, pick the ISO in the Ventoy menu. The setup asks me to choose the disk (no disk is wiped automatically) and I set my own Windows password. I turn Secure Boot off in the BIOS until Windows is installed, so don't suggest enrolling Ventoy keys.
 9. Ping me on Telegram when it is done or if you are blocked.
